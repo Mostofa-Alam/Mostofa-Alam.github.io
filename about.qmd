@@ -1,0 +1,17 @@
+---
+title: "About"
+---
+
+I'm **Mostofa Monzurul (Nihal) Alam**, a Master of Public Policy candidate at Penn State (expected May 2027) and a Graduate Research Assistant at Penn State's Social Science Research Institute.
+
+My work sits where policy analysis meets data. Before Penn State, I:
+
+- collected and cleaned household survey data for a Stanford University research project at the Matlab Health and Demographic Surveillance site in Bangladesh;
+- ran public diplomacy programs for more than 1,800 participants at the U.S. Embassy's EMK Center in Dhaka;
+- tracked and evaluated a $500K+ portfolio of donor-funded community development projects at a Bangladeshi NGO.
+
+At Penn State my coursework and projects include quantitative policy analysis, program evaluation, public budgeting and data visualization in R.
+
+**Methods and tools:** R (tidyverse, ggplot2, sf, tidycensus, Quarto), regression and program evaluation, survey design and fieldwork, Excel modeling, Datawrapper and Flourish.
+
+**Contact:** [Email](mailto:mxa6387@psu.edu) · [GitHub](https://github.com/Mostofa-Alam)

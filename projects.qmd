@@ -1,0 +1,10 @@
+---
+title: "Projects"
+listing:
+  contents: projects/*/index.qmd
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  fields: [image, date, title, description, categories]
+  image-height: 220px
+---

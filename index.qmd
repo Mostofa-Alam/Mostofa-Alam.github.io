@@ -1,0 +1,39 @@
+---
+pagetitle: "Nihal Alam · Policy analysis and data visualization"
+page-layout: full
+title-block-banner: false
+---
+
+::: {.hero}
+::: {.kicker}
+Policy analysis · Data visualization · Evaluation
+:::
+
+# Turning public data into<br>decisions people can act on.
+
+<p class="lead">I'm Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn State. I use R, survey data and clear visual storytelling to help decision-makers see what is happening and what they can do about it.</p>
+:::
+
+## Featured project
+
+```{=html}
+<a class="feature-card" href="projects/ai-divide/index.html">
+  <div>
+    <div class="kicker">Data story · December 2026</div>
+    <h3>The AI Divide</h3>
+    <p>Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. Built from a year of Census survey data, with a state-level analysis of broadband, education and new-business formation.</p>
+    <div class="tags"><span>R / ggplot2</span><span>Census BTOS</span><span>Regression</span><span>Geospatial</span></div>
+  </div>
+  <img src="projects/ai-divide/thumbnail.png" alt="Preview of the AI Divide story: a tile map of AI adoption by state">
+</a>
+```
+
+## What I do
+
+::: {.skills}
+<div><strong>Policy analysis</strong>Cost-benefit and options analysis, program evaluation design, and briefs written for decision-makers.</div>
+<div><strong>Data and methods</strong>R (tidyverse, ggplot2, sf, tidycensus), survey data, regression, and reproducible Quarto workflows.</div>
+<div><strong>Communication</strong>Data stories, dashboards and presentations that make findings usable for non-technical audiences.</div>
+:::
+
+[See all projects →](projects.qmd)

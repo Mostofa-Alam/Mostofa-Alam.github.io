@@ -1,0 +1,99 @@
+---
+title: "The AI Divide: Methods and code"
+subtitle: "How the data were cleaned, combined and analyzed, with the full R code"
+author: "Mostofa Monzurul (Nihal) Alam"
+date: 2026-12-14
+date-format: "MMMM D, YYYY"
+toc: true
+toc-location: left
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_theme.R")
+source("R/02_prepare_data.R")
+pacman::p_load(knitr, broom)
+```
+
+[← Back to the story](index.qmd)
+
+## Data sources
+
+| Dataset | What it measures | Level | Used for |
+|---|---|---|---|
+| Census **Business Trends and Outlook Survey (BTOS)** | Share of businesses that used AI in the last two weeks (Q7), expect to within six months (Q28), and AI's effect on headcount (Q9) | U.S., sector, firm size, sector × size, state; biweekly | Every chart |
+| **American Community Survey** 2020–2024 5-year | Adults 25+ with a bachelor's degree or higher (B15003); households with broadband (B28002) | State | State comparison |
+| **County Business Patterns** 2023 | Employer establishments by 2-digit NAICS sector | State | Industry-mix check, establishment counts |
+| **Business Formation Statistics** | Business applications filed in calendar 2025 | State | New-business formation |
+
+## Cleaning the survey data
+
+The BTOS Excel files are published in a wide layout. Each row is a question–answer pair, and each column is a two-week survey period coded `YYYYPP` (for example `202622`). Cells are text such as `"24.2%"`, `"S"` (suppressed) or `"."` (not collected). For each file, the code:
+
+1. keeps the AI question (`Question ID` 7, answer "Yes") and the related questions;
+2. reshapes the period columns into rows (`pivot_longer`);
+3. converts the text to numbers, treating `S` and `.` as missing (`parse_number`);
+4. joins each estimate to its standard error from the matching sheet and computes 95% confidence intervals (estimate ± 1.96 × SE);
+5. keeps periods from `202524` on (November 2025), when Census broadened the AI question to "any business function." Earlier estimates use a different question and are not comparable. There is also no data for periods `202521`–`202523` because of the 2025 federal shutdown.
+
+**Validation.** For every state and period, the "Yes," "No" and "Don't know" shares sum to 100% (±0.1 for rounding).
+
+## Key analytic choices
+
+**Full-year state averages.** A single two-week state estimate is noisy. The median state margin of error is about ±6 points, and state values in consecutive rounds correlate at only `r round(cor(filter(state_long, period == "202621")$value, filter(state_long, period == "202622")$value, use = "complete.obs"), 2)`. Averaging all 25 rounds gives stable rankings: first-half and second-half averages correlate at about 0.9.
+
+**Margins of error for averages.** Assuming independent rounds, the margin of error of a 25-round average is $1.96\sqrt{\sum SE_t^2}/n$. BTOS assigns each business to one of six biweekly panels and resurveys each panel every 12 weeks, so rounds are positively correlated and that formula understates uncertainty. The ranked chart shows **twice** that value as a conservative bound (Pennsylvania: ±`r round(pa$moe, 1)` points).
+
+**Benchmarking against the median state.** Census excludes multi-state firms, which use AI at about 40%, from every state estimate but includes them in the national figure. Comparing a state with the national rate would therefore be unfair. States are compared with the median state (`r pct(median_state)`) instead.
+
+**Industry mix.** For each state, expected AI use = Σ (state's share of establishments in sector *s*) × (national full-year AI rate in sector *s*). This shows what each state's adoption would be if its industries adopted at national rates. Establishments, not firms, are the weights, a reasonable approximation for mostly single-location small businesses.
+
+**Business formation.** Business applications filed in 2025 per 100 existing establishments. Delaware and Wyoming are extreme outliers because many out-of-state companies incorporate there, so the regression uses the logarithm. Dropping those two states instead gives the same conclusion.
+
+## Regression results
+
+```{r}
+#| label: tbl-models
+models <- bind_rows(
+  tidy(m_base) %>% mutate(model = "Model 1: education + broadband"),
+  tidy(m_full) %>% mutate(model = "Model 2: + business formation")) %>%
+  mutate(term = recode(term, "(Intercept)" = "Intercept",
+                       "pct_bachelors_plus" = "Bachelor's degree or higher (%)",
+                       "pct_broadband" = "Households with broadband (%)",
+                       "log(apps_per100)" = "log(business applications per 100 establishments)"),
+         across(c(estimate, std.error), ~ round(.x, 3)),
+         p.value = if_else(p.value < 0.001, "< 0.001", formatC(p.value, format = "f", digits = 3))) %>%
+  select(Model = model, Term = term, Coefficient = estimate, `Std. error` = std.error, `p-value` = p.value)
+kable(models)
+```
+
+Model 1 R² = `r round(summary(m_base)$r.squared, 2)`; Model 2 R² = `r round(summary(m_full)$r.squared, 2)` (n = 51). These are descriptive associations across states, not causal estimates.
+
+## Full code
+
+The project is organized as three R scripts. The story page runs scripts 0 and 2 and then draws each chart; the chart code is in the [story's source file](https://github.com/Mostofa-Alam/Mostofa-Alam.github.io/blob/main/projects/ai-divide/index.qmd).
+
+### Script 0: shared theme
+
+```{r}
+#| file: R/00_theme.R
+#| eval: false
+#| echo: true
+```
+
+### Script 1: downloading the CBP and BFS data
+
+```{r}
+#| file: R/01_get_external_data.R
+#| eval: false
+#| echo: true
+```
+
+### Script 2: cleaning, joining and modeling
+
+```{r}
+#| file: R/02_prepare_data.R
+#| eval: false
+#| echo: true
+```

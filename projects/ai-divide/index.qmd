@@ -1,0 +1,460 @@
+---
+title: "The AI Divide"
+subtitle: "Which American businesses are adopting artificial intelligence, which are not, and why Pennsylvania is behind"
+author: "Mostofa Monzurul (Nihal) Alam"
+date: 2026-12-14
+date-format: "MMMM D, YYYY"
+description: "One year of Census survey data shows AI adoption accelerating but uneven by industry, firm size and state. Broadband and new-business formation, not industry mix, best explain Pennsylvania's lag."
+image: thumbnail.png
+categories: [AI, economic policy, Pennsylvania, R, data visualization]
+toc: true
+toc-location: left
+toc-title: "In this story"
+title-block-banner: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_theme.R")
+source("R/02_prepare_data.R")
+pacman::p_load(knitr, ggrepel)
+
+first <- nat_ai %>% filter(period == first_period)
+last  <- nat_ai %>% filter(period == latest)
+q28   <- national %>% filter(`Question ID` == "28", period == latest)
+gain  <- last$value - first$value
+sz    <- size %>% pivot_wider(names_from = point, values_from = value)
+gap_then <- sz$`Nov 2025`[sz$size == "250+"] - sz$`Nov 2025`[sz$size == "1–4"]
+gap_now  <- sz$`Oct 2026`[sz$size == "250+"] - sz$`Oct 2026`[sz$size == "1–4"]
+gap_next <- sz$`Expected in 6 months`[sz$size == "250+"] - sz$`Expected in 6 months`[sz$size == "1–4"]
+top_sec  <- sector %>% slice_max(value, n = 1)
+low_sec  <- sector %>% filter(Sector == "72") # Accommodation & food: lowest with a tight interval
+pa_f     <- filter(factors, State == "PA")
+rank_of  <- function(x, state = "PA") rank(-x, ties.method = "min")[factors$State == state]
+r2_base  <- summary(m_base)$r.squared
+r2_full  <- summary(m_full)$r.squared
+ne_gap   <- factors %>% filter(region == "Northeast") %>% summarize(g = mean(gap_full)) %>% pull(g)
+mix_med  <- median(factors$mix_predicted)
+hc       <- headcount %>% filter(group == "All AI-using businesses")
+info     <- headcount %>% filter(group == "Information sector")
+no_change <- read_btos("National.xlsx", "Response Estimates", "9", "No change") %>%
+  filter(period == latest) %>% pull(value)
+```
+
+In November 2025, about one in six American businesses said they had used artificial intelligence in the past two weeks. By October 2026, it was **one in four**, a 40% increase in under a year. That growth is uneven. Some industries, firm sizes and states are pulling ahead, and others are falling behind.
+
+This story uses a year of biweekly Census survey data, 25 survey rounds in all, to map that divide and ask what explains it, with a closer look at Pennsylvania.
+
+::: {.stat-strip}
+::: {.stat}
+<div class="num">`r pct(last$value)`</div>
+<div class="lab">of U.S. businesses used AI in early October 2026</div>
+:::
+::: {.stat}
+<div class="num">+`r round(gain, 1)` pts</div>
+<div class="lab">increase since November 2025</div>
+:::
+::: {.stat}
+<div class="num">`r round(gap_now)` pts</div>
+<div class="lab">gap between the largest and smallest firms, and widening</div>
+:::
+::: {.stat}
+<div class="num amber">`r pa$rank`th</div>
+<div class="lab">Pennsylvania's rank among the 50 states and DC</div>
+:::
+:::
+
+::: {.takeaway}
+<div class="label">The bottom line</div>
+AI adoption is accelerating, but it is concentrated in knowledge industries, large firms, and states with strong broadband and high rates of new-business formation. Industry mix does **not** explain Pennsylvania's below-median adoption. The state's weaker broadband subscription and slower business formation account for about half of the gap. The rest matches a shortfall across the entire Northeast.
+:::
+
+## One in four businesses now uses AI
+
+```{r}
+#| label: national-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 5.2
+#| fig-alt: "Line chart of the share of U.S. businesses using AI from November 2025 to October 2026. Current use rises from 17.3% to 24.2%. A dashed line for businesses expecting to use AI within six months rises from about 21% to 27.6%. Shaded bands show 95% confidence intervals."
+lab_end <- national %>% group_by(series) %>% filter(ref_end == max(ref_end))
+lab_start <- national %>% group_by(series) %>% filter(ref_end == min(ref_end))
+
+ggplot(national, aes(ref_end, value, color = series, fill = series)) +
+  geom_ribbon(aes(ymin = ci_low, ymax = ci_high), alpha = 0.14, color = NA) +
+  geom_line(aes(linetype = series), linewidth = 1.15) +
+  geom_point(data = lab_end, size = 2.6) +
+  geom_text(data = lab_end, aes(label = pct(value)), hjust = -0.25, fontface = "bold",
+            size = 4.2, family = chart_font, show.legend = FALSE) +
+  geom_text(data = lab_start, aes(label = pct(value)), vjust = -1.1, hjust = 0.2,
+            size = 3.6, family = chart_font, show.legend = FALSE) +
+  annotate("segment", x = as.Date("2026-10-18"), xend = as.Date("2026-10-18"), y = 14.5, yend = 16,
+           color = col_muted, linewidth = 0.4) +
+  annotate("text", x = as.Date("2026-10-18"), y = 14.2, hjust = 1, size = 3, color = col_slate,
+           family = chart_font, label = "Question renamed \"Super Intelligence (formerly AI)\"") +
+  scale_color_manual(values = c("Using AI now" = col_navy, "Expect to use AI within 6 months" = col_amber)) +
+  scale_fill_manual(values = c("Using AI now" = col_navy, "Expect to use AI within 6 months" = col_amber)) +
+  scale_linetype_manual(values = c("Using AI now" = "solid", "Expect to use AI within 6 months" = "22")) +
+  scale_x_date(date_breaks = "2 months", date_labels = "%b\n%Y", expand = expansion(mult = c(0.02, 0.09))) +
+  scale_y_continuous(limits = c(13.5, 31), breaks = seq(15, 30, 5), labels = label_percent(scale = 1)) +
+  labs(title = "Share of U.S. businesses using AI to produce goods or services",
+       subtitle = "Two-week survey periods, November 2025 – October 2026. Shaded bands are 95% confidence intervals.",
+       x = NULL, y = NULL,
+       caption = paste(src_btos, "Each point is the two-week reference period ending on that date.")) +
+  theme_story() +
+  theme(legend.key.width = unit(1.6, "lines"))
+```
+
+Adoption climbed steadily, with a few dips along the way, from **`r pct(first$value)`** in mid-November 2025 to **`r pct(last$value)`** (95% confidence interval `r pct(last$ci_low)`–`r pct(last$ci_high)`) in the period ending October 18, 2026. Businesses also expect more: **`r pct(q28$value)`** say they will use AI within six months.
+
+Two changes in the survey matter for reading this line. In November 2025, Census broadened the question to cover AI used in *any* business function, so this series starts there and should not be compared with earlier estimates. In the final round, Census renamed the topic "Super Intelligence (formerly AI)." The share answering "don't know" rose from 9.6% to 13.9%, so treat the last point with some caution. The trend through September does not depend on it.
+
+## Adoption follows knowledge work
+
+```{r}
+#| label: sector-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 6.4
+#| fig-alt: "Horizontal bar chart of AI use by industry in October 2026. Information leads at 45%, followed by professional and technical services, educational services, and finance and insurance near 40%. Accommodation and food services, transportation, and mining are lowest, between 10% and 13%."
+sector_plot <- sector %>%
+  mutate(sector_name = fct_reorder(sector_name, value),
+         group = if_else(value >= last$value, "At or above U.S. rate", "Below U.S. rate"))
+
+ggplot(sector_plot, aes(value, sector_name, fill = group)) +
+  geom_col(width = 0.72) +
+  geom_errorbar(aes(xmin = value - 1.96 * se, xmax = value + 1.96 * se),
+                width = 0.25, color = col_slate, linewidth = 0.35) +
+  geom_vline(xintercept = last$value, linetype = "dashed", color = col_ink, linewidth = 0.5) +
+  annotate("label", x = last$value, y = nrow(sector_plot) + 0.9, label = paste("All businesses:", pct(last$value)),
+           size = 3.2, family = chart_font, color = col_ink, fill = "white", label.size = 0) +
+  geom_text(aes(x = value + 1.96 * se + 0.8, label = pct(value)), hjust = 0, size = 3.3,
+            family = chart_font, color = col_ink) +
+  scale_fill_manual(values = c("At or above U.S. rate" = col_navy, "Below U.S. rate" = col_amber)) +
+  scale_x_continuous(limits = c(0, 60), breaks = seq(0, 50, 10), labels = label_percent(scale = 1),
+                     expand = c(0, 0)) +
+  scale_y_discrete(expand = expansion(add = c(0.6, 1.4))) +
+  labs(title = "AI use by industry", subtitle = "Share of businesses using AI, two weeks ending October 18, 2026",
+       x = NULL, y = NULL,
+       caption = paste(src_btos, "Thin lines are 95% confidence intervals.",
+                       "\nAgriculture and Management of companies are not shown because Census suppressed their estimates.")) +
+  theme_story() +
+  theme(panel.grid.major.y = element_blank())
+```
+
+**`r top_sec$sector_name`** businesses (`r pct(top_sec$value)`) use AI at nearly four times the rate of **`r tolower(low_sec$sector_name)`** businesses (`r pct(low_sec$value)`). The leaders, information, professional services, education and finance, all sell knowledge work: writing, analysis, code and advice, the tasks today's generative AI tools are built for. The industries that lag are hands-on: restaurants, trucking, mining and construction. Their slower adoption does not necessarily mean resistance. Their core work happens in the physical world.
+
+## Small firms are falling further behind
+
+```{r}
+#| label: size-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 5.2
+#| fig-alt: "Dot plot comparing AI use by firm size in November 2025, October 2026, and expected in six months. Firms with 250 or more employees rise from 30.5% to 44.1%, expecting 53.6%. Firms with 1 to 4 employees rise from 17.0% to 22.8%, expecting 25.2%. The gap widens at every step."
+size_lab <- filter(size, point == "Oct 2026")
+
+ggplot(size, aes(value, size)) +
+  geom_line(aes(group = size), color = col_grid, linewidth = 3.2) +
+  geom_point(aes(color = point, shape = point), size = 3.8) +
+  geom_text(data = size_lab, aes(label = pct(value)), vjust = -1.15, size = 3.3,
+            color = col_navy, fontface = "bold", family = chart_font) +
+  scale_color_manual(values = c("Nov 2025" = col_muted, "Oct 2026" = col_navy, "Expected in 6 months" = col_amber)) +
+  scale_shape_manual(values = c("Nov 2025" = 16, "Oct 2026" = 16, "Expected in 6 months" = 18)) +
+  scale_x_continuous(limits = c(13, 57), breaks = seq(15, 55, 10), labels = label_percent(scale = 1)) +
+  labs(title = "AI use by firm size", subtitle = "Share of businesses using AI, by number of employees",
+       x = NULL, y = "Employees", caption = paste0(src_btos, "\n\"Expected\" = businesses planning to use AI within six months (asked Oct 2026).")) +
+  theme_story() +
+  theme(panel.grid.major.y = element_blank(), axis.title.y = element_text(angle = 90))
+```
+
+AI use rises steadily with firm size. Every size class grew over the year, but large firms grew fastest. The gap between firms with 250 or more employees and those with one to four employees widened from **`r round(gap_then, 1)` points** in November 2025 to **`r round(gap_now, 1)` points** in October 2026. Based on what firms say they plan to do, it is on track to reach about **`r round(gap_next)` points** within six months.
+
+This is the policy-relevant divide. Most American businesses are small, so the slow lane holds the majority of firms. Small firms usually lack IT staff, a budget to experiment, and the data systems that make AI tools useful.
+
+### The size gap runs through every industry
+
+```{r}
+#| label: heatmap-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 6.6
+#| fig-alt: "Heat map of AI use by industry (rows) and firm size (columns) in October 2026. Within nearly every industry, darker cells concentrate among larger firms. Cells marked S were suppressed by Census because the estimate was unreliable or could identify a business."
+heat <- sector_size %>%
+  mutate(sector_name = factor(sector_name, levels = levels(fct_reorder(sector$sector_name, sector$value))))
+
+ggplot(heat, aes(size, sector_name, fill = value)) +
+  geom_tile(color = "white", linewidth = 0.8) +
+  geom_text(aes(label = if_else(is.na(value), "S", paste0(round(value))),
+                color = if_else(!is.na(value) & value >= 45, "light", "dark")),
+            size = 3.1, family = chart_font, show.legend = FALSE) +
+  scale_fill_gradientn(colors = c("#EFF6FF", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"), na.value = "#F1F5F9",
+                       limits = c(0, 80),
+                      labels = label_percent(scale = 1), name = "Using AI",
+                      guide = guide_colorbar(barwidth = unit(10, "lines"), barheight = unit(0.5, "lines"), title.position = "top")) +
+  scale_color_manual(values = c(light = "white", dark = col_ink)) +
+  scale_x_discrete(position = "top") +
+  labs(title = "AI use by industry and firm size",
+       subtitle = "Percent of businesses using AI, October 2026 · Industries sorted by overall adoption",
+       x = "Employees", y = NULL,
+       caption = paste(src_btos, "S = suppressed by Census (estimate too unreliable to publish or could identify a business).")) +
+  theme_story(base_size = 12) +
+  theme(panel.grid.major = element_blank(), legend.position = "top", legend.title = element_text(color = col_slate, size = 9),
+        axis.title.x.top = element_text(margin = margin(b = 8)))
+```
+
+The heat map argues against one explanation: that the size gap simply reflects large firms clustering in high-AI industries. Within most industries, the cells generally darken from left to right, though individual cells are noisy. A large manufacturer is more likely to use AI than a small one, and so is a large retailer. Cells marked **S** were suppressed by Census: too few businesses responded to publish a reliable number, or publishing it could reveal a business.
+
+## Where adoption is happening
+
+```{r}
+#| label: map-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 6.2
+#| fig-alt: "Tile map of the United States, one equal-sized square per state, shaded by the full-year average share of businesses using AI. The District of Columbia (29.1%), Colorado, Arizona, Utah and Delaware are darkest. West Virginia, Mississippi and Louisiana are lightest. Pennsylvania, outlined, is 17.6%."
+coords <- statebins:::state_coords %>% select(State = abbrev, col, row)
+tiles <- state_ai %>%
+  inner_join(coords, by = "State") %>%
+  mutate(bin = cut(ai, breaks = c(0, 16, 19, 22, 25, Inf), right = FALSE,
+                   labels = c("Under 16%", "16–18.9%", "19–21.9%", "22–24.9%", "25% or more")),
+         txt = if_else(bin %in% c("22–24.9%", "25% or more", "19–21.9%"), "light", "dark"))
+
+map_plot <- ggplot(tiles, aes(col, row)) +
+  geom_tile(aes(fill = bin), color = "white", linewidth = 1.6, width = 0.96, height = 0.96) +
+  geom_tile(data = filter(tiles, State == "PA"), fill = NA, color = col_amber, linewidth = 1.6,
+            width = 0.9, height = 0.9) +
+  geom_text(aes(label = State, color = txt), fontface = "bold", size = 3.6, vjust = -0.25, family = chart_font) +
+  geom_text(aes(label = formatC(ai, format = "f", digits = 1), color = txt), size = 2.9, vjust = 1.35,
+            family = chart_font) +
+  scale_fill_manual(values = c("#DBEAFE", "#93C5FD", "#3B82F6", "#1E40AF", "#0F172A"), drop = FALSE) +
+  scale_color_manual(values = c(light = "white", dark = col_ink), guide = "none") +
+  scale_y_reverse() +
+  coord_equal() +
+  labs(title = "AI use by state, full-year average",
+       subtitle = "Percent of businesses using AI, average of all survey rounds, Nov 2025 – Oct 2026\nPennsylvania outlined in amber",
+       caption = paste0(src_btos, "\nState figures exclude firms operating in more than one state (see Methods).")) +
+  guides(fill = guide_legend(nrow = 1, label.position = "bottom", keywidth = unit(4.2, "lines"),
+                             keyheight = unit(0.8, "lines"), override.aes = list(color = NA))) +
+  theme_story() +
+  theme(axis.text = element_blank(), panel.grid.major = element_blank(), axis.title = element_blank(),
+        legend.position = "top")
+map_plot
+ggsave("projects/ai-divide/thumbnail.png", map_plot + labs(caption = NULL), width = 9, height = 6,
+       dpi = 110, bg = "white")
+```
+
+Each square is one state, all drawn the same size so Delaware and Washington, D.C. are as visible as Texas. Adoption is highest in **D.C. (`r pct(state_ai$ai[state_ai$State == "DC"])`)** and a band of Mountain West and Sun Belt states (**Colorado, Arizona, Utah, Nevada**), plus Delaware. It is lowest in **West Virginia (`r pct(state_ai$ai[state_ai$State == "WV"])`)**, Mississippi and Louisiana.
+
+The big coastal states surprise. New York ranks `r state_ai$rank[state_ai$State == "NY"]`th and California `r state_ai$rank[state_ai$State == "CA"]`th. One reason is how Census builds state numbers. Firms that operate in more than one state, which tend to be large and use AI at about 40%, are left out of every state's figure. State estimates therefore describe *single-state* businesses, most of them small. That is also why we compare states with each other, and with the typical (median) state, rather than with the national figure.
+
+### Pennsylvania sits in the bottom third
+
+```{r}
+#| label: rank-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 9.5
+#| fig-alt: "Ranked dot plot of all 50 states and DC by full-year AI use, with horizontal bars for conservative 95% margins of error. Pennsylvania is highlighted at 17.6%, ranked 36th, below the median state at 19.3%. Its neighbors New York and New Jersey rank lower; Delaware, Maryland and Ohio rank higher."
+neighbors <- c("NY", "NJ", "DE", "MD", "WV", "OH")
+rank_plot <- state_ai %>%
+  mutate(name = fct_reorder(name, ai),
+         role = case_when(State == "PA" ~ "Pennsylvania",
+                          State %in% neighbors ~ "Bordering state",
+                          TRUE ~ "Other states"))
+
+ggplot(rank_plot, aes(ai, name)) +
+  geom_vline(xintercept = median_state, color = col_slate, linetype = "dashed", linewidth = 0.4) +
+  geom_errorbar(aes(xmin = ai - moe, xmax = ai + moe, color = role), width = 0, linewidth = 0.7, alpha = 0.55) +
+  geom_point(aes(color = role, size = role)) +
+  geom_text(data = filter(rank_plot, role != "Other states"), aes(x = ai + moe + 0.3, label = pct(ai), color = role),
+            hjust = 0, size = 3, family = chart_font, fontface = "bold", show.legend = FALSE) +
+  scale_color_manual(values = c("Pennsylvania" = col_amber, "Bordering state" = col_navy, "Other states" = col_muted),
+                     breaks = c("Pennsylvania", "Bordering state", "Other states")) +
+  scale_size_manual(values = c("Pennsylvania" = 3.4, "Bordering state" = 2.4, "Other states" = 1.8), guide = "none") +
+  annotate("text", x = median_state + 0.25, y = 2, hjust = 0, size = 3.2, color = col_slate, family = chart_font,
+           label = paste0("Median state: ", pct(median_state))) +
+  scale_x_continuous(labels = label_percent(scale = 1), breaks = seq(10, 35, 5)) +
+  coord_cartesian(xlim = c(9, 36)) +
+  labs(title = "Every state ranked", subtitle = "Full-year average share of businesses using AI · bars show conservative 95% margins of error",
+       x = NULL, y = NULL, caption = paste(src_btos, "Averages use every round in which Census published the state's estimate.")) +
+  theme_story(base_size = 12) +
+  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 8.5))
+```
+
+Pennsylvania averaged **`r pct(pa$ai)`** over the year. It ranked **`r pa$rank`th of 51**, about `r round(median_state - pa$ai, 1)` points below the median state (`r pct(median_state)`). It trails Delaware, Maryland and Ohio, though it is ahead of New York, New Jersey and West Virginia. The margins of error overlap for states near each other, so small rank differences mean little. Pennsylvania's position in the lower part of the distribution held in both halves of the year.
+
+## What explains the differences between states?
+
+Three state characteristics stand out. Each has a plausible link to AI adoption:
+
+- **Education:** the share of adults with a bachelor's degree, a rough measure of the knowledge-work labor pool.
+- **Broadband:** the share of households with a broadband subscription, a proxy for digital readiness in a state's communities and small businesses.
+- **New-business formation:** business applications filed in 2025 per 100 existing establishments. New firms are built on current tools and adopt them early.
+
+```{r}
+#| label: scatter-chart
+#| column: body-outset
+#| fig-width: 9.5
+#| fig-height: 5.4
+#| fig-alt: "Two scatter plots of state AI use. Left: AI use against the share of households with broadband, with an upward-sloping fitted line. Right: AI use against the share of adults with a bachelor's degree, also upward-sloping. Points are colored by Census region. Northeastern states, including Pennsylvania, mostly fall below the lines."
+sc <- factors %>%
+  select(State, region, ai, `Households with broadband (%)` = pct_broadband,
+         `Adults with a bachelor's degree or higher (%)` = pct_bachelors_plus) %>%
+  pivot_longer(c(`Households with broadband (%)`, `Adults with a bachelor's degree or higher (%)`),
+               names_to = "factor", values_to = "x")
+r_lab <- sc %>% group_by(factor) %>% summarize(r = cor(ai, x), x = min(x), .groups = "drop")
+show_lab <- c("PA", "DC", "CO", "AZ", "NV", "NY", "NJ", "WV", "MS", "VT", "UT", "MA")
+
+ggplot(sc, aes(x, ai)) +
+  geom_smooth(method = "lm", formula = y ~ x, color = col_ink, fill = col_grid, linewidth = 0.7) +
+  geom_point(aes(color = region), size = 2.6, alpha = 0.9) +
+  geom_point(data = filter(sc, State == "PA"), shape = 21, size = 5, stroke = 1.3, color = col_ink, fill = NA) +
+  geom_text_repel(data = filter(sc, State %in% show_lab), aes(label = State), size = 3, family = chart_font,
+                  color = col_ink, min.segment.length = 0.2, seed = 42, box.padding = 0.35) +
+  geom_text(data = r_lab, aes(x = x, y = 30.5, label = paste0("r = ", formatC(r, format = "f", digits = 2))),
+            hjust = 0, size = 3.4, family = chart_font, color = col_slate, inherit.aes = FALSE) +
+  facet_wrap(~ factor, scales = "free_x", strip.position = "bottom") +
+  scale_color_manual(values = region_cols) +
+  scale_y_continuous(labels = label_percent(scale = 1)) +
+  labs(title = "States with more broadband and more graduates use more AI",
+       subtitle = "Each dot is a state (full-year AI use) · Pennsylvania circled · line = linear fit with 95% band",
+       x = NULL, y = "Businesses using AI",
+       caption = paste("Sources: Census BTOS; American Community Survey 2020–2024 5-year estimates.",
+                       "\nCorrelation is not causation: both measures also track income, urbanization and industry.")) +
+  theme_story(base_size = 12) +
+  theme(strip.placement = "outside", strip.text = element_text(hjust = 0.5, face = "plain", color = col_slate),
+        axis.title.y = element_text(angle = 90))
+```
+
+Broadband (*r* = `r round(cor(factors$ai, factors$pct_broadband), 2)`) and education (*r* = `r round(cor(factors$ai, factors$pct_bachelors_plus), 2)`) both track AI use closely. Together they account for **`r round(100 * r2_base)`%** of the variation between states. Adding new-business formation raises that to **`r round(100 * r2_full)`%**. All three are statistically significant in a simple regression (see Methods).
+
+The colors show a further pattern. **Northeastern states sit below the line.** New York, New Jersey, Connecticut, Vermont and Pennsylvania all use less AI than their education and broadband levels would predict. Western and Sun Belt states like Arizona, Nevada and Utah sit above it. After accounting for all three factors, Northeastern states still average about **`r round(abs(ne_gap), 1)` points** below their predicted value. This analysis cannot say why. Older business stocks, different industry niches within sectors, or the multi-state firm exclusion falling harder on the Northeast are all candidates.
+
+## Why Pennsylvania lags
+
+A common assumption is that Pennsylvania is behind because of its economy: lots of manufacturing, health care and retail, few tech firms. The data do not support that. If each of Pennsylvania's industries adopted AI at the national rate for that industry, the state would land at **`r pct(pa_f$mix_predicted)`**. The median state would land at `r pct(mix_med)`. **Industry mix accounts for less than a fifth of Pennsylvania's gap.**
+
+```{r}
+#| label: pa-profile-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "Chart of Pennsylvania's rank among the 50 states and DC on four measures, where 1 is highest. Pennsylvania ranks 23rd on bachelor's degree share, 34th on broadband subscription, 36th on new-business formation, and 36th on actual AI use. The median rank is 26."
+profile <- tibble(
+  measure = c("Adults with a bachelor's degree", "Households with broadband",
+              "New business applications per establishment", "Actual AI use"),
+  rank = c(rank_of(factors$pct_bachelors_plus), rank_of(factors$pct_broadband),
+           rank_of(factors$apps_per100), pa$rank)) %>%
+  mutate(measure = factor(measure, levels = rev(measure)),
+         type = if_else(measure == "Actual AI use", "outcome", "factor"))
+
+ggplot(profile, aes(rank, measure)) +
+  geom_segment(aes(x = 1, xend = 51, yend = measure), color = col_grid, linewidth = 2.4, lineend = "round") +
+  geom_vline(xintercept = 26, linetype = "dashed", color = col_slate, linewidth = 0.4) +
+  annotate("label", x = 26, y = 4.6, label = "Median (26th)", size = 3, color = col_slate, family = chart_font,
+           fill = "white", label.size = 0) +
+  geom_point(aes(color = type), size = 5) +
+  geom_text(aes(label = paste0(rank, "th")), vjust = -1.2, size = 3.3, fontface = "bold", family = chart_font, color = col_ink) +
+  scale_color_manual(values = c(factor = col_navy, outcome = col_amber), guide = "none") +
+  scale_x_continuous(breaks = c(1, 10, 20, 30, 40, 51), labels = c("1st\n(highest)", "10th", "20th", "30th", "40th", "51st\n(lowest)"),
+                     expand = expansion(add = 1.5)) +
+  scale_y_discrete(expand = expansion(add = c(0.5, 0.9))) +
+  labs(title = "Pennsylvania's rank among the 50 states and DC",
+       subtitle = "Education is average. Broadband and new-business formation are in the bottom third, like AI use.",
+       x = NULL, y = NULL,
+       caption = paste("Sources: Census BTOS; ACS 2020–2024; County Business Patterns 2023; Business Formation Statistics 2025.",
+                       "\nRanks run from 1 (highest) to 51 (lowest).")) +
+  theme_story(base_size = 12) +
+  theme(panel.grid.major = element_blank())
+```
+
+The factors that do line up with Pennsylvania's lag are the ones it ranks low on:
+
+- **Broadband:** `r pct(pa_f$pct_broadband)` of Pennsylvania households subscribe, ranking `r rank_of(factors$pct_broadband)`th.
+- **New-business formation:** Pennsylvanians filed `r round(pa_f$apps_per100)` business applications per 100 existing establishments in 2025, against a median of `r round(median(factors$apps_per100))`, ranking `r rank_of(factors$apps_per100)`th.
+
+Plugging Pennsylvania's education, broadband and business-formation levels into the regression predicts adoption of **`r pct(pa_f$predicted_full)`**. That accounts for about half of the distance to the median state. The remaining `r round(abs(pa_f$gap_full), 1)` points match the Northeast-wide shortfall described above.
+
+## What AI is doing to jobs, so far
+
+```{r}
+#| label: jobs-chart
+#| column: body-outset
+#| fig-width: 9
+#| fig-height: 4.6
+#| fig-alt: "Grouped bar chart of how AI changed headcount at AI-using businesses over the last six months, as of October 2026. Among all AI users, 6.6% report AI increased headcount and 2.5% report it decreased headcount. Results are similar for the smallest and largest firms. In the information sector, more firms report decreases (7.9%) than increases (4.4%)."
+jobs <- headcount %>%
+  mutate(group = factor(group, levels = rev(c("All AI-using businesses", "1–4 employees", "250+ employees", "Information sector"))),
+         Answer = factor(Answer, levels = c("Decreased", "Increased"),
+                         labels = c("AI decreased headcount", "AI increased headcount")))
+
+ggplot(jobs, aes(value, group, fill = Answer)) +
+  geom_col(position = position_dodge(width = 0.78), width = 0.72) +
+  geom_text(aes(label = pct(value)), position = position_dodge(width = 0.78), hjust = -0.2, size = 3.4,
+            family = chart_font, color = col_ink) +
+  scale_fill_manual(values = c("AI decreased headcount" = col_amber, "AI increased headcount" = col_blue),
+                    breaks = c("AI increased headcount", "AI decreased headcount")) +
+  scale_x_continuous(limits = c(0, 9.4), breaks = seq(0, 8, 2), labels = label_percent(scale = 1), expand = c(0, 0)) +
+  labs(title = "Most AI users report no change in headcount",
+       subtitle = "Share of AI-using businesses saying AI changed their number of employees in the last six months (Oct 2026)",
+       x = NULL, y = NULL,
+       caption = paste(src_btos, "Census asks this question only of businesses that use AI.")) +
+  theme_story(base_size = 12) +
+  theme(panel.grid.major.y = element_blank())
+```
+
+So far, AI mostly sits alongside existing staff rather than replacing them. Among businesses using AI, **`r pct(no_change)`** report no change in headcount. More report increases (`r pct(hc$value[hc$Answer == "Increased"])`) than decreases (`r pct(hc$value[hc$Answer == "Decreased"])`). The exception is the **information sector**, the heaviest AI user, where decreases (`r pct(info$value[info$Answer == "Decreased"])`) outnumber increases (`r pct(info$value[info$Answer == "Increased"])`). That is a single sector, at a single point in time, and these are self-reports. Still, it is worth watching as an early signal of where job effects might show up first.
+
+## What Pennsylvania can do
+
+The evidence points to small firms and digital readiness, not to Pennsylvania's industry structure. These four options follow from it:
+
+::: {.options}
+::: {.option}
+#### 1. Make AI help hands-on for small firms
+Fund Small Business Development Center advisers to work one-on-one with firms of under 20 employees, setting up and testing specific tools, rather than running one-time workshops. Free training already exists through the [Google AI Accelerator](https://blog.google/outreach-initiatives/grow-with-google/google-ai-accelerator-pennsylvania-small-businesses/) launched with the state in 2025.
+<p class="why">**Why:** the size gap is the largest and fastest-widening divide in the data.</p>
+:::
+::: {.option}
+#### 2. Pair broadband buildout with adoption
+Pennsylvania's [$711 million BEAD plan](https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-administration-plans--711-million-investment-on-high-spe) pays for building networks. Getting households and businesses to *subscribe* is a separate problem. Federal [Digital Equity Act funds for adoption were cut in 2025](https://www.spotlightpa.org/news/2025/06/pennsylvania-broadband-grant-trump-canceled). A [July 2026 court ruling](https://spotlightpa.org/news/2026/07/digital-equity-act-restored-pennsylvania-trump-broadband) opened the door to restoring part of the program, but Pennsylvania's share is still uncertain.
+<p class="why">**Why:** broadband is the single strongest correlate of state AI use, and Pennsylvania ranks `r rank_of(factors$pct_broadband)`th.</p>
+:::
+::: {.option}
+#### 3. Lower the cost of starting a business
+Streamline registration and licensing, and expand startup support and micro-grants. New firms adopt current tools from day one.
+<p class="why">**Why:** Pennsylvania ranks `r rank_of(factors$apps_per100)`th in new business applications, and formation explains much of the gap that education and broadband leave.</p>
+:::
+::: {.option}
+#### 4. Measure it in Pennsylvania
+Ask Census to oversample Pennsylvania firms in the survey, or field a state module, so the state can track adoption by region and industry, and evaluate the programs above.
+<p class="why">**Why:** today's state estimates are noisy enough that a year of data is needed for a stable ranking.</p>
+:::
+:::
+
+Each option has tradeoffs. Adviser programs are costly per firm and hard to scale. Broadband subsidies help adoption only if firms see a reason to use AI. And faster AI adoption is a means, not an end. The goal is productivity and wages, which should be monitored alongside the job-change signal above.
+
+## Limits of this analysis
+
+- **A voluntary survey.** BTOS samples about 1.2 million businesses a year, contacting roughly 200,000 every two weeks. Census weights the responses to represent all employer businesses, but businesses that respond may differ from those that do not.
+- **What "AI use" means is self-defined.** One business's "AI" is a chatbot, another's is a machine-learning model. The question wording also changed twice.
+- **State figures exclude multi-state firms**, so they describe single-state businesses and cannot be summed to the national rate.
+- **The state comparisons are correlational** and rest on 51 data points. Education, broadband and business formation all move with income and urbanization, so none of them should be read as a proven cause.
+- **Margins of error on state averages are approximate.** We show twice the textbook value because the same firms are resurveyed. See [Methods](methods.qmd).
+
+## Data and code
+
+All data are public. Every number in this story is computed from the raw files by R code, which you can [read on the Methods page](methods.qmd) or download with the cleaned datasets:
+
+- [National series (CSV)](../../data/clean/national_ai_use.csv) · [Sectors (CSV)](../../data/clean/sector_ai_use_oct2026.csv) · [Firm size (CSV)](../../data/clean/firm_size_ai_use.csv) · [States and factors (CSV)](../../data/clean/state_ai_use_and_factors.csv)
+
+**Sources:**
+
+- U.S. Census Bureau, [Business Trends and Outlook Survey](https://www.census.gov/hfp/btos), periods 202524–202622.
+- [American Community Survey 2020–2024 5-year estimates](https://www.census.gov/programs-surveys/acs), tables B15003 and B28002.
+- [County Business Patterns 2023](https://www.census.gov/programs-surveys/cbp.html).
+- [Business Formation Statistics](https://www.census.gov/econ/bfs/index.html).
+
+*This story began as a final project for PPOL 897: Data Visualization for Public Policy at Penn State. Data are current through the survey round collected in late October 2026.*

@@ -1,0 +1,56 @@
+project:
+  type: website
+  output-dir: docs
+  execute-dir: project
+  render:
+    - index.qmd
+    - about.qmd
+    - projects.qmd
+    - projects/ai-divide/index.qmd
+    - projects/ai-divide/methods.qmd
+
+website:
+  title: "Nihal Alam"
+  description: "Policy analysis and data visualization by Mostofa Monzurul (Nihal) Alam."
+  site-url: https://mostofa-alam.github.io
+  repo-url: https://github.com/Mostofa-Alam/Mostofa-Alam.github.io
+  favicon: assets/favicon.svg
+  page-navigation: true
+  back-to-top-navigation: true
+  open-graph: true
+  navbar:
+    background: light
+    left:
+      - text: Projects
+        href: projects.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/Mostofa-Alam
+        aria-label: GitHub
+  page-footer:
+    left: "© 2026 Mostofa Monzurul Alam"
+    right: "Built with [Quarto](https://quarto.org) and R"
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/custom.scss]
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    fig-align: center
+    fig-responsive: true
+    lightbox: true
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 200

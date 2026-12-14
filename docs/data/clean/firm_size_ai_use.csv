@@ -1,0 +1,22 @@
+size,point,value
+1–4,Oct 2026,22.8
+1–4,Nov 2025,17
+1–4,Expected in 6 months,25.2
+5–9,Oct 2026,23.4
+5–9,Nov 2025,15.5
+5–9,Expected in 6 months,26.8
+10–19,Oct 2026,25.3
+10–19,Nov 2025,17.8
+10–19,Expected in 6 months,30.3
+20–49,Oct 2026,29.2
+20–49,Nov 2025,18.7
+20–49,Expected in 6 months,34
+50–99,Oct 2026,33.2
+50–99,Nov 2025,20.7
+50–99,Expected in 6 months,43.1
+100–249,Oct 2026,40
+100–249,Nov 2025,23.7
+100–249,Expected in 6 months,47.2
+250+,Oct 2026,44.1
+250+,Nov 2025,30.5
+250+,Expected in 6 months,53.6

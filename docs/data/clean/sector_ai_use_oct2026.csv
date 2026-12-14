@@ -1,0 +1,18 @@
+sector,naics,estimate,se
+Mining,21,10.2,4.21
+Utilities,22,27.5,6.87
+Construction,23,17.1,1.1900000000000002
+Manufacturing,31,21.4,1.28
+Wholesale trade,42,23.1,0.92
+Retail trade,44,19.1,0.99
+Transportation & warehousing,48,12.6,1.92
+Information,51,45,3.04
+Finance & insurance,52,39.2,2.51
+Real estate,53,28.2,1.71
+Professional & technical services,54,41.6,1.34
+Admin & support services,56,22.2,2.3299999999999996
+Educational services,61,39.5,3.59
+Health care & social assistance,62,24.6,1.27
+Arts & recreation,71,22,1.1
+Accommodation & food services,72,12.1,0.96
+Other services,81,15.7,1.1300000000000001

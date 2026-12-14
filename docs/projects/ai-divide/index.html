@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mostofa Monzurul (Nihal) Alam">
+<meta name="dcterms.date" content="2026-12-14">
+<meta name="description" content="One year of Census survey data shows AI adoption accelerating but uneven by industry, firm size and state. Broadband and new-business formation, not industry mix, best explain Pennsylvania’s lag.">
+
+<title>The AI Divide – Nihal Alam</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2649c5f991ac1a756abe92cd97e13839.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="The AI Divide – Nihal Alam">
+<meta property="og:description" content="One year of Census survey data shows AI adoption accelerating but uneven by industry, firm size and state. Broadband and new-business formation, not industry mix, best explain Pennsylvania’s lag.">
+<meta property="og:image" content="https://mostofa-alam.github.io/projects/ai-divide/thumbnail.png">
+<meta property="og:site_name" content="Nihal Alam">
+<meta property="og:image:height" content="660">
+<meta property="og:image:width" content="990">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Nihal Alam</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Mostofa-Alam"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">In this story</h2>
+   
+  <ul>
+  <li><a href="#one-in-four-businesses-now-uses-ai" id="toc-one-in-four-businesses-now-uses-ai" class="nav-link active" data-scroll-target="#one-in-four-businesses-now-uses-ai">One in four businesses now uses AI</a></li>
+  <li><a href="#adoption-follows-knowledge-work" id="toc-adoption-follows-knowledge-work" class="nav-link" data-scroll-target="#adoption-follows-knowledge-work">Adoption follows knowledge work</a></li>
+  <li><a href="#small-firms-are-falling-further-behind" id="toc-small-firms-are-falling-further-behind" class="nav-link" data-scroll-target="#small-firms-are-falling-further-behind">Small firms are falling further behind</a>
+  <ul class="collapse">
+  <li><a href="#the-size-gap-runs-through-every-industry" id="toc-the-size-gap-runs-through-every-industry" class="nav-link" data-scroll-target="#the-size-gap-runs-through-every-industry">The size gap runs through every industry</a></li>
+  </ul></li>
+  <li><a href="#where-adoption-is-happening" id="toc-where-adoption-is-happening" class="nav-link" data-scroll-target="#where-adoption-is-happening">Where adoption is happening</a>
+  <ul class="collapse">
+  <li><a href="#pennsylvania-sits-in-the-bottom-third" id="toc-pennsylvania-sits-in-the-bottom-third" class="nav-link" data-scroll-target="#pennsylvania-sits-in-the-bottom-third">Pennsylvania sits in the bottom third</a></li>
+  </ul></li>
+  <li><a href="#what-explains-the-differences-between-states" id="toc-what-explains-the-differences-between-states" class="nav-link" data-scroll-target="#what-explains-the-differences-between-states">What explains the differences between states?</a></li>
+  <li><a href="#why-pennsylvania-lags" id="toc-why-pennsylvania-lags" class="nav-link" data-scroll-target="#why-pennsylvania-lags">Why Pennsylvania lags</a></li>
+  <li><a href="#what-ai-is-doing-to-jobs-so-far" id="toc-what-ai-is-doing-to-jobs-so-far" class="nav-link" data-scroll-target="#what-ai-is-doing-to-jobs-so-far">What AI is doing to jobs, so far</a></li>
+  <li><a href="#what-pennsylvania-can-do" id="toc-what-pennsylvania-can-do" class="nav-link" data-scroll-target="#what-pennsylvania-can-do">What Pennsylvania can do</a></li>
+  <li><a href="#limits-of-this-analysis" id="toc-limits-of-this-analysis" class="nav-link" data-scroll-target="#limits-of-this-analysis">Limits of this analysis</a></li>
+  <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The AI Divide</h1>
+<p class="subtitle lead">Which American businesses are adopting artificial intelligence, which are not, and why Pennsylvania is behind</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">AI</div>
+    <div class="quarto-category">economic policy</div>
+    <div class="quarto-category">Pennsylvania</div>
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">data visualization</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    One year of Census survey data shows AI adoption accelerating but uneven by industry, firm size and state. Broadband and new-business formation, not industry mix, best explain Pennsylvania’s lag.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mostofa Monzurul (Nihal) Alam </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 14, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In November 2025, about one in six American businesses said they had used artificial intelligence in the past two weeks. By October 2026, it was <strong>one in four</strong>, a 40% increase in under a year. That growth is uneven. Some industries, firm sizes and states are pulling ahead, and others are falling behind.</p>
+<p>This story uses a year of biweekly Census survey data, 25 survey rounds in all, to map that divide and ask what explains it, with a closer look at Pennsylvania.</p>
+<div class="stat-strip">
+<div class="stat">
+<div class="num">
+24.2%
+</div>
+<div class="lab">
+of U.S. businesses used AI in early October 2026
+</div>
+</div>
+<div class="stat">
+<div class="num">
++6.9 pts
+</div>
+<div class="lab">
+increase since November 2025
+</div>
+</div>
+<div class="stat">
+<div class="num">
+21 pts
+</div>
+<div class="lab">
+gap between the largest and smallest firms, and widening
+</div>
+</div>
+<div class="stat">
+<div class="num amber">
+36th
+</div>
+<div class="lab">
+Pennsylvania’s rank among the 50 states and DC
+</div>
+</div>
+</div>
+<div class="takeaway">
+<div class="label">
+The bottom line
+</div>
+<p>AI adoption is accelerating, but it is concentrated in knowledge industries, large firms, and states with strong broadband and high rates of new-business formation. Industry mix does <strong>not</strong> explain Pennsylvania’s below-median adoption. The state’s weaker broadband subscription and slower business formation account for about half of the gap. The rest matches a shortfall across the entire Northeast.</p>
+</div>
+<section id="one-in-four-businesses-now-uses-ai" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="one-in-four-businesses-now-uses-ai">One in four businesses now uses AI</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/national-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/national-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Line chart of the share of U.S. businesses using AI from November 2025 to October 2026. Current use rises from 17.3% to 24.2%. A dashed line for businesses expecting to use AI within six months rises from about 21% to 27.6%. Shaded bands show 95% confidence intervals." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Adoption climbed steadily, with a few dips along the way, from <strong>17.3%</strong> in mid-November 2025 to <strong>24.2%</strong> (95% confidence interval 23.0%–25.4%) in the period ending October 18, 2026. Businesses also expect more: <strong>27.6%</strong> say they will use AI within six months.</p>
+<p>Two changes in the survey matter for reading this line. In November 2025, Census broadened the question to cover AI used in <em>any</em> business function, so this series starts there and should not be compared with earlier estimates. In the final round, Census renamed the topic “Super Intelligence (formerly AI).” The share answering “don’t know” rose from 9.6% to 13.9%, so treat the last point with some caution. The trend through September does not depend on it.</p>
+</section>
+<section id="adoption-follows-knowledge-work" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="adoption-follows-knowledge-work">Adoption follows knowledge work</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/sector-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/sector-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Horizontal bar chart of AI use by industry in October 2026. Information leads at 45%, followed by professional and technical services, educational services, and finance and insurance near 40%. Accommodation and food services, transportation, and mining are lowest, between 10% and 13%." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Information</strong> businesses (45.0%) use AI at nearly four times the rate of <strong>accommodation &amp; food services</strong> businesses (12.1%). The leaders, information, professional services, education and finance, all sell knowledge work: writing, analysis, code and advice, the tasks today’s generative AI tools are built for. The industries that lag are hands-on: restaurants, trucking, mining and construction. Their slower adoption does not necessarily mean resistance. Their core work happens in the physical world.</p>
+</section>
+<section id="small-firms-are-falling-further-behind" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="small-firms-are-falling-further-behind">Small firms are falling further behind</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/size-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/size-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Dot plot comparing AI use by firm size in November 2025, October 2026, and expected in six months. Firms with 250 or more employees rise from 30.5% to 44.1%, expecting 53.6%. Firms with 1 to 4 employees rise from 17.0% to 22.8%, expecting 25.2%. The gap widens at every step." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>AI use rises steadily with firm size. Every size class grew over the year, but large firms grew fastest. The gap between firms with 250 or more employees and those with one to four employees widened from <strong>13.5 points</strong> in November 2025 to <strong>21.3 points</strong> in October 2026. Based on what firms say they plan to do, it is on track to reach about <strong>28 points</strong> within six months.</p>
+<p>This is the policy-relevant divide. Most American businesses are small, so the slow lane holds the majority of firms. Small firms usually lack IT staff, a budget to experiment, and the data systems that make AI tools useful.</p>
+<section id="the-size-gap-runs-through-every-industry" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="the-size-gap-runs-through-every-industry">The size gap runs through every industry</h3>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/heatmap-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/heatmap-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Heat map of AI use by industry (rows) and firm size (columns) in October 2026. Within nearly every industry, darker cells concentrate among larger firms. Cells marked S were suppressed by Census because the estimate was unreliable or could identify a business." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The heat map argues against one explanation: that the size gap simply reflects large firms clustering in high-AI industries. Within most industries, the cells generally darken from left to right, though individual cells are noisy. A large manufacturer is more likely to use AI than a small one, and so is a large retailer. Cells marked <strong>S</strong> were suppressed by Census: too few businesses responded to publish a reliable number, or publishing it could reveal a business.</p>
+</section>
+</section>
+<section id="where-adoption-is-happening" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="where-adoption-is-happening">Where adoption is happening</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/map-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-5"><img src="index_files/figure-html/map-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Tile map of the United States, one equal-sized square per state, shaded by the full-year average share of businesses using AI. The District of Columbia (29.1%), Colorado, Arizona, Utah and Delaware are darkest. West Virginia, Mississippi and Louisiana are lightest. Pennsylvania, outlined, is 17.6%." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Each square is one state, all drawn the same size so Delaware and Washington, D.C. are as visible as Texas. Adoption is highest in <strong>D.C. (29.1%)</strong> and a band of Mountain West and Sun Belt states (<strong>Colorado, Arizona, Utah, Nevada</strong>), plus Delaware. It is lowest in <strong>West Virginia (13.0%)</strong>, Mississippi and Louisiana.</p>
+<p>The big coastal states surprise. New York ranks 46th and California 14th. One reason is how Census builds state numbers. Firms that operate in more than one state, which tend to be large and use AI at about 40%, are left out of every state’s figure. State estimates therefore describe <em>single-state</em> businesses, most of them small. That is also why we compare states with each other, and with the typical (median) state, rather than with the national figure.</p>
+<section id="pennsylvania-sits-in-the-bottom-third" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="pennsylvania-sits-in-the-bottom-third">Pennsylvania sits in the bottom third</h3>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/rank-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-6"><img src="index_files/figure-html/rank-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Ranked dot plot of all 50 states and DC by full-year AI use, with horizontal bars for conservative 95% margins of error. Pennsylvania is highlighted at 17.6%, ranked 36th, below the median state at 19.3%. Its neighbors New York and New Jersey rank lower; Delaware, Maryland and Ohio rank higher." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Pennsylvania averaged <strong>17.6%</strong> over the year. It ranked <strong>36th of 51</strong>, about 1.7 points below the median state (19.3%). It trails Delaware, Maryland and Ohio, though it is ahead of New York, New Jersey and West Virginia. The margins of error overlap for states near each other, so small rank differences mean little. Pennsylvania’s position in the lower part of the distribution held in both halves of the year.</p>
+</section>
+</section>
+<section id="what-explains-the-differences-between-states" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="what-explains-the-differences-between-states">What explains the differences between states?</h2>
+<p>Three state characteristics stand out. Each has a plausible link to AI adoption:</p>
+<ul>
+<li><strong>Education:</strong> the share of adults with a bachelor’s degree, a rough measure of the knowledge-work labor pool.</li>
+<li><strong>Broadband:</strong> the share of households with a broadband subscription, a proxy for digital readiness in a state’s communities and small businesses.</li>
+<li><strong>New-business formation:</strong> business applications filed in 2025 per 100 existing establishments. New firms are built on current tools and adopt them early.</li>
+</ul>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/scatter-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-7"><img src="index_files/figure-html/scatter-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Two scatter plots of state AI use. Left: AI use against the share of households with broadband, with an upward-sloping fitted line. Right: AI use against the share of adults with a bachelor's degree, also upward-sloping. Points are colored by Census region. Northeastern states, including Pennsylvania, mostly fall below the lines." width="1900"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Broadband (<em>r</em> = 0.65) and education (<em>r</em> = 0.59) both track AI use closely. Together they account for <strong>48%</strong> of the variation between states. Adding new-business formation raises that to <strong>64%</strong>. All three are statistically significant in a simple regression (see Methods).</p>
+<p>The colors show a further pattern. <strong>Northeastern states sit below the line.</strong> New York, New Jersey, Connecticut, Vermont and Pennsylvania all use less AI than their education and broadband levels would predict. Western and Sun Belt states like Arizona, Nevada and Utah sit above it. After accounting for all three factors, Northeastern states still average about <strong>1.7 points</strong> below their predicted value. This analysis cannot say why. Older business stocks, different industry niches within sectors, or the multi-state firm exclusion falling harder on the Northeast are all candidates.</p>
+</section>
+<section id="why-pennsylvania-lags" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="why-pennsylvania-lags">Why Pennsylvania lags</h2>
+<p>A common assumption is that Pennsylvania is behind because of its economy: lots of manufacturing, health care and retail, few tech firms. The data do not support that. If each of Pennsylvania’s industries adopted AI at the national rate for that industry, the state would land at <strong>19.4%</strong>. The median state would land at 19.7%. <strong>Industry mix accounts for less than a fifth of Pennsylvania’s gap.</strong></p>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/pa-profile-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-8"><img src="index_files/figure-html/pa-profile-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Chart of Pennsylvania's rank among the 50 states and DC on four measures, where 1 is highest. Pennsylvania ranks 23rd on bachelor's degree share, 34th on broadband subscription, 36th on new-business formation, and 36th on actual AI use. The median rank is 26." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The factors that do line up with Pennsylvania’s lag are the ones it ranks low on:</p>
+<ul>
+<li><strong>Broadband:</strong> 89.7% of Pennsylvania households subscribe, ranking 34th.</li>
+<li><strong>New-business formation:</strong> Pennsylvanians filed 53 business applications per 100 existing establishments in 2025, against a median of 63, ranking 36th.</li>
+</ul>
+<p>Plugging Pennsylvania’s education, broadband and business-formation levels into the regression predicts adoption of <strong>18.5%</strong>. That accounts for about half of the distance to the median state. The remaining 1 points match the Northeast-wide shortfall described above.</p>
+</section>
+<section id="what-ai-is-doing-to-jobs-so-far" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="what-ai-is-doing-to-jobs-so-far">What AI is doing to jobs, so far</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div class="page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><a href="index_files/figure-html/jobs-chart-1.png" class="lightbox page-columns page-full" data-gallery="quarto-lightbox-gallery-9"><img src="index_files/figure-html/jobs-chart-1.png" class="img-fluid figure-img column-body-outset" alt="Grouped bar chart of how AI changed headcount at AI-using businesses over the last six months, as of October 2026. Among all AI users, 6.6% report AI increased headcount and 2.5% report it decreased headcount. Results are similar for the smallest and largest firms. In the information sector, more firms report decreases (7.9%) than increases (4.4%)." width="1800"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>So far, AI mostly sits alongside existing staff rather than replacing them. Among businesses using AI, <strong>87.3%</strong> report no change in headcount. More report increases (6.6%) than decreases (2.5%). The exception is the <strong>information sector</strong>, the heaviest AI user, where decreases (7.9%) outnumber increases (4.4%). That is a single sector, at a single point in time, and these are self-reports. Still, it is worth watching as an early signal of where job effects might show up first.</p>
+</section>
+<section id="what-pennsylvania-can-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-pennsylvania-can-do">What Pennsylvania can do</h2>
+<p>The evidence points to small firms and digital readiness, not to Pennsylvania’s industry structure. These four options follow from it:</p>
+<div class="options">
+<section id="make-ai-help-hands-on-for-small-firms" class="level4 option">
+<h4 class="anchored" data-anchor-id="make-ai-help-hands-on-for-small-firms">1. Make AI help hands-on for small firms</h4>
+Fund Small Business Development Center advisers to work one-on-one with firms of under 20 employees, setting up and testing specific tools, rather than running one-time workshops. Free training already exists through the <a href="https://blog.google/outreach-initiatives/grow-with-google/google-ai-accelerator-pennsylvania-small-businesses/">Google AI Accelerator</a> launched with the state in 2025.
+<p class="why">
+<strong>Why:</strong> the size gap is the largest and fastest-widening divide in the data.
+</p>
+</section>
+<section id="pair-broadband-buildout-with-adoption" class="level4 option">
+<h4 class="anchored" data-anchor-id="pair-broadband-buildout-with-adoption">2. Pair broadband buildout with adoption</h4>
+Pennsylvania’s <a href="https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-administration-plans--711-million-investment-on-high-spe">$711 million BEAD plan</a> pays for building networks. Getting households and businesses to <em>subscribe</em> is a separate problem. Federal <a href="https://www.spotlightpa.org/news/2025/06/pennsylvania-broadband-grant-trump-canceled">Digital Equity Act funds for adoption were cut in 2025</a>. A <a href="https://spotlightpa.org/news/2026/07/digital-equity-act-restored-pennsylvania-trump-broadband">July 2026 court ruling</a> opened the door to restoring part of the program, but Pennsylvania’s share is still uncertain.
+<p class="why">
+<strong>Why:</strong> broadband is the single strongest correlate of state AI use, and Pennsylvania ranks 34th.
+</p>
+</section>
+<section id="lower-the-cost-of-starting-a-business" class="level4 option">
+<h4 class="anchored" data-anchor-id="lower-the-cost-of-starting-a-business">3. Lower the cost of starting a business</h4>
+Streamline registration and licensing, and expand startup support and micro-grants. New firms adopt current tools from day one.
+<p class="why">
+<strong>Why:</strong> Pennsylvania ranks 36th in new business applications, and formation explains much of the gap that education and broadband leave.
+</p>
+</section>
+<section id="measure-it-in-pennsylvania" class="level4 option">
+<h4 class="anchored" data-anchor-id="measure-it-in-pennsylvania">4. Measure it in Pennsylvania</h4>
+Ask Census to oversample Pennsylvania firms in the survey, or field a state module, so the state can track adoption by region and industry, and evaluate the programs above.
+<p class="why">
+<strong>Why:</strong> today’s state estimates are noisy enough that a year of data is needed for a stable ranking.
+</p>
+</section>
+</div>
+<p>Each option has tradeoffs. Adviser programs are costly per firm and hard to scale. Broadband subsidies help adoption only if firms see a reason to use AI. And faster AI adoption is a means, not an end. The goal is productivity and wages, which should be monitored alongside the job-change signal above.</p>
+</section>
+<section id="limits-of-this-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="limits-of-this-analysis">Limits of this analysis</h2>
+<ul>
+<li><strong>A voluntary survey.</strong> BTOS samples about 1.2 million businesses a year, contacting roughly 200,000 every two weeks. Census weights the responses to represent all employer businesses, but businesses that respond may differ from those that do not.</li>
+<li><strong>What “AI use” means is self-defined.</strong> One business’s “AI” is a chatbot, another’s is a machine-learning model. The question wording also changed twice.</li>
+<li><strong>State figures exclude multi-state firms</strong>, so they describe single-state businesses and cannot be summed to the national rate.</li>
+<li><strong>The state comparisons are correlational</strong> and rest on 51 data points. Education, broadband and business formation all move with income and urbanization, so none of them should be read as a proven cause.</li>
+<li><strong>Margins of error on state averages are approximate.</strong> We show twice the textbook value because the same firms are resurveyed. See <a href="../../projects/ai-divide/methods.html">Methods</a>.</li>
+</ul>
+</section>
+<section id="data-and-code" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
+<p>All data are public. Every number in this story is computed from the raw files by R code, which you can <a href="../../projects/ai-divide/methods.html">read on the Methods page</a> or download with the cleaned datasets:</p>
+<ul>
+<li><a href="../../data/clean/national_ai_use.csv">National series (CSV)</a> · <a href="../../data/clean/sector_ai_use_oct2026.csv">Sectors (CSV)</a> · <a href="../../data/clean/firm_size_ai_use.csv">Firm size (CSV)</a> · <a href="../../data/clean/state_ai_use_and_factors.csv">States and factors (CSV)</a></li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li>U.S. Census Bureau, <a href="https://www.census.gov/hfp/btos">Business Trends and Outlook Survey</a>, periods 202524–202622.</li>
+<li><a href="https://www.census.gov/programs-surveys/acs">American Community Survey 2020–2024 5-year estimates</a>, tables B15003 and B28002.</li>
+<li><a href="https://www.census.gov/programs-surveys/cbp.html">County Business Patterns 2023</a>.</li>
+<li><a href="https://www.census.gov/econ/bfs/index.html">Business Formation Statistics</a>.</li>
+</ul>
+<p><em>This story began as a final project for PPOL 897: Data Visualization for Public Policy at Penn State. Data are current through the survey round collected in late October 2026.</em></p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mostofa-alam\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Mostofa Monzurul Alam</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a> and R</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
