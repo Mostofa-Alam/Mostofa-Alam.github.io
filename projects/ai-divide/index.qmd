@@ -1,7 +1,7 @@
 ---
 title: "The AI Divide"
 subtitle: "Which American businesses are adopting artificial intelligence, which are not, and why Pennsylvania is behind"
-author: "Mostofa Monzurul (Nihal) Alam"
+author: "Mostofa Monzurul Alam"
 date: 2026-12-14
 date-format: "MMMM D, YYYY"
 description: "One year of Census survey data shows AI adoption accelerating but uneven by industry, firm size and state. Broadband and new-business formation, not industry mix, best explain Pennsylvania's lag."

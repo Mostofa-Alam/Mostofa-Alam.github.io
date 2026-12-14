@@ -1,6 +1,6 @@
-# Nihal Alam: portfolio site
+# Mostofa Monzurul Alam: portfolio site
 
-Personal portfolio of Mostofa Monzurul (Nihal) Alam, built with [Quarto](https://quarto.org) and R and published with GitHub Pages.
+Personal portfolio of Mostofa Monzurul Alam, built with [Quarto](https://quarto.org) and R and published with GitHub Pages.
 
 ## Featured project: *The AI Divide*
 

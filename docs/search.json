@@ -51,30 +51,16 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Turning public data intodecisions people can act on.",
+    "title": "Mostofa Monzurul Alam",
     "section": "",
-    "text": "Policy analysis · Data visualization · Evaluation\n\n\n\n\nI’m Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn State. I use R, survey data and clear visual storytelling to help decision-makers see what is happening and what they can do about it."
-  },
-  {
-    "objectID": "index.html#featured-project",
-    "href": "index.html#featured-project",
-    "title": "Turning public data intodecisions people can act on.",
-    "section": "Featured project",
-    "text": "Featured project\n\n  \n    Data story · December 2026\n    The AI Divide\n    Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. Built from a year of Census survey data, with a state-level analysis of broadband, education and new-business formation.\n    R / ggplot2Census BTOSRegressionGeospatial"
-  },
-  {
-    "objectID": "index.html#what-i-do",
-    "href": "index.html#what-i-do",
-    "title": "Turning public data intodecisions people can act on.",
-    "section": "What I do",
-    "text": "What I do\n\n\nPolicy analysisCost-benefit and options analysis, program evaluation design, and briefs written for decision-makers.\n\n\nData and methodsR (tidyverse, ggplot2, sf, tidycensus), survey data, regression, and reproducible Quarto workflows.\n\n\nCommunicationData stories, dashboards and presentations that make findings usable for non-technical audiences.\n\n\nSee all projects →"
+    "text": "MPP candidate · Penn State\n      Mostofa Monzurul Alam\n      I turn public data into clear stories that decision-makers can act on.\n      Analysis and storytelling with\n        \n          RArcGISTableauDatawrapperFlourish\n        \n      \n      \n        Read the featured story \n        About me\n      \n    \n\n    \n      \n        Share of U.S. businesses using AI\n         Census data\n      \n      17.3%\n       +6.9 points in under a year\n      \n      Nov 2025Oct 2026\n      From my data story The AI Divide \n    \n  \n  \n\n\n\n  \n    Rggplot2ArcGISTableauDatawrapperFlourishQuartoData analysisRegressionSurvey researchExcelStorytelling\n    Rggplot2ArcGISTableauDatawrapperFlourishQuartoData analysisRegressionSurvey researchExcelStorytelling\n  \n\n\n\n  \n    0+people reached through public diplomacy programs at the U.S. Embassy's EMK Center\n    $0K+donor-funded project portfolio tracked and evaluated\n    0rounds of Census survey data analyzed in The AI Divide\n    0states and DC compared on AI adoption\n  \n\n\n\n  \n    Featured project\n    Data stories with a policy point\n  \n  \n    \n    \n      Long-form data story · December 2026\n      The AI Divide\n      Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. A year of Census survey data, nine charts, and a state-level analysis of broadband, education and new-business formation, ending in concrete options for Pennsylvania.\n      R / ggplot2Census BTOSRegressionGeospatial\n      Read the story \n    \n  \n\n\n\n  \n    What I do\n    From raw data to a decision\n  \n  \n    Data analysisCleaning, modeling and testing messy public data in R: surveys, Census tables, regression and program evaluation.\n    Mapping and GISSpatial analysis and maps in ArcGIS and R (sf) that show where a problem is concentrated and who it affects.\n    Visual storytellingInteractive charts and dashboards in Tableau, Datawrapper and Flourish, plus publication-quality ggplot2 graphics.\n    Policy analysisOptions analysis, cost-benefit thinking and briefs written for decision-makers, not just for analysts.\n  \n\n\n\n  \n    Toolkit\n    The tools behind the stories\n  \n  \n    Rtidyverse, ggplot2, sf, tidycensus\n    ArcGISMaps and spatial analysis\n    TableauInteractive dashboards\n    DatawrapperNewsroom-style charts and maps\n    FlourishAnimated and scrolling stories\n    QuartoReproducible reports and this site\n  \n\n\n\n  Have data that needs a clear story?\n  I'm open to policy research, data analysis and data visualization roles.\n  \n     Email me\n     GitHub\n  \n\n\n\n\n Back to top"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I’m Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn State (expected May 2027) and a Graduate Research Assistant at Penn State’s Social Science Research Institute.\nMy work sits where policy analysis meets data. Before Penn State, I:\n\ncollected and cleaned household survey data for a Stanford University research project at the Matlab Health and Demographic Surveillance site in Bangladesh;\nran public diplomacy programs for more than 1,800 participants at the U.S. Embassy’s EMK Center in Dhaka;\ntracked and evaluated a $500K+ portfolio of donor-funded community development projects at a Bangladeshi NGO.\n\nAt Penn State my coursework and projects include quantitative policy analysis, program evaluation, public budgeting and data visualization in R.\nMethods and tools: R (tidyverse, ggplot2, sf, tidycensus, Quarto), regression and program evaluation, survey design and fieldwork, Excel modeling, Datawrapper and Flourish.\nContact: Email · GitHub\n\n\n\n Back to top"
+    "text": "I’m Mostofa Monzurul Alam, a Master of Public Policy candidate at Penn State (expected May 2027) and a Graduate Research Assistant at Penn State’s Social Science Research Institute.\nMy work sits where policy analysis meets data. Before Penn State, I:\n\ncollected and cleaned household survey data for a Stanford University research project at the Matlab Health and Demographic Surveillance site in Bangladesh;\nran public diplomacy programs for more than 1,800 participants at the U.S. Embassy’s EMK Center in Dhaka;\ntracked and evaluated a $500K+ portfolio of donor-funded community development projects at a Bangladeshi NGO.\n\nAt Penn State my coursework and projects include quantitative policy analysis, program evaluation, public budgeting and data visualization in R.\nData analysis and storytelling: I combine rigorous data analysis with clear visual storytelling, so findings are easy to understand and act on.\n\nAnalysis: R (tidyverse, ggplot2, sf, tidycensus, Quarto), regression and program evaluation, survey design and fieldwork, Excel modeling.\nMapping and geospatial: ArcGIS and R (sf).\nVisualization and dashboards: Tableau, Datawrapper and Flourish.\n\nContact: Email · GitHub\n\n\n\n Back to top"
   },
   {
     "objectID": "projects/ai-divide/index.html",

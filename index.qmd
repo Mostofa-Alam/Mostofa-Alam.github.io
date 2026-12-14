@@ -1,39 +1,112 @@
 ---
-pagetitle: "Nihal Alam · Policy analysis and data visualization"
+pagetitle: "Policy analysis, data analysis and visual storytelling"
 page-layout: full
 title-block-banner: false
+body-classes: home
 ---
 
-::: {.hero}
-::: {.kicker}
-Policy analysis · Data visualization · Evaluation
-:::
-
-# Turning public data into<br>decisions people can act on.
-
-<p class="lead">I'm Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn State. I use R, survey data and clear visual storytelling to help decision-makers see what is happening and what they can do about it.</p>
-:::
-
-## Featured project
-
 ```{=html}
-<a class="feature-card" href="projects/ai-divide/index.html">
-  <div>
-    <div class="kicker">Data story · December 2026</div>
-    <h3>The AI Divide</h3>
-    <p>Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. Built from a year of Census survey data, with a state-level analysis of broadband, education and new-business formation.</p>
-    <div class="tags"><span>R / ggplot2</span><span>Census BTOS</span><span>Regression</span><span>Geospatial</span></div>
+<section class="hero-x">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-x-inner">
+    <div class="hero-copy">
+      <div class="eyebrow anim" style="--d:0.05s"><span class="pulse-dot"></span> MPP candidate · Penn State</div>
+      <h1 class="anim" style="--d:0.15s">Mostofa Monzurul Alam</h1>
+      <p class="hero-sub anim" style="--d:0.3s">I turn public data into <span class="grad-text">clear stories</span> that decision-makers can act on.</p>
+      <p class="rotator anim" style="--d:0.45s">Analysis and storytelling with
+        <span class="rot-words" aria-label="R, ArcGIS, Tableau, Datawrapper, Flourish">
+          <span>R</span><span>ArcGIS</span><span>Tableau</span><span>Datawrapper</span><span>Flourish</span>
+        </span>
+      </p>
+      <div class="hero-cta anim" style="--d:0.6s">
+        <a class="btn-x primary" href="projects/ai-divide/index.html">Read the featured story <i class="bi bi-arrow-right"></i></a>
+        <a class="btn-x ghost" href="about.html">About me</a>
+      </div>
+    </div>
+
+    <a class="hero-chart anim" style="--d:0.4s" href="projects/ai-divide/index.html" aria-label="Open The AI Divide data story">
+      <div class="hc-top">
+        <span class="hc-label">Share of U.S. businesses using AI</span>
+        <span class="hc-live"><span class="pulse-dot"></span> Census data</span>
+      </div>
+      <div class="hc-num"><span class="count" data-to="24.2" data-decimals="1" data-from="17.3">17.3</span>%</div>
+      <div class="hc-delta"><i class="bi bi-arrow-up-right"></i> +6.9 points in under a year</div>
+      <svg class="hc-svg" viewBox="0 0 400 160" preserveAspectRatio="none"
+           data-series="17.3,17.2,17.8,17.7,18.2,18.9,17.5,18.2,18.9,19.1,19.8,19.8,19.5,20.6,20.6,20.6,21.7,21.5,21.8,22.4,23.2,23.8,23.8,24.6,24.2"></svg>
+      <div class="hc-axis"><span>Nov 2025</span><span>Oct 2026</span></div>
+      <div class="hc-foot">From my data story <strong>The AI Divide</strong> <i class="bi bi-arrow-right"></i></div>
+    </a>
   </div>
-  <img src="projects/ai-divide/thumbnail.png" alt="Preview of the AI Divide story: a tile map of AI adoption by state">
-</a>
+  <a class="scroll-cue" href="#toolkit" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="marquee" id="toolkit" aria-label="Tools I use">
+  <div class="marquee-track">
+    <span>R</span><span>ggplot2</span><span>ArcGIS</span><span>Tableau</span><span>Datawrapper</span><span>Flourish</span><span>Quarto</span><span>Data analysis</span><span>Regression</span><span>Survey research</span><span>Excel</span><span>Storytelling</span>
+    <span aria-hidden="true">R</span><span aria-hidden="true">ggplot2</span><span aria-hidden="true">ArcGIS</span><span aria-hidden="true">Tableau</span><span aria-hidden="true">Datawrapper</span><span aria-hidden="true">Flourish</span><span aria-hidden="true">Quarto</span><span aria-hidden="true">Data analysis</span><span aria-hidden="true">Regression</span><span aria-hidden="true">Survey research</span><span aria-hidden="true">Excel</span><span aria-hidden="true">Storytelling</span>
+  </div>
+</section>
+
+<section class="band">
+  <div class="counters">
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="1800">0</span>+</div><div class="c-lab">people reached through public diplomacy programs at the U.S. Embassy's EMK Center</div></div>
+    <div class="counter reveal"><div class="c-num">$<span class="count" data-to="500">0</span>K+</div><div class="c-lab">donor-funded project portfolio tracked and evaluated</div></div>
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="25">0</span></div><div class="c-lab">rounds of Census survey data analyzed in The AI Divide</div></div>
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="51">0</span></div><div class="c-lab">states and DC compared on AI adoption</div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">Featured project</div>
+    <h2>Data stories with a policy point</h2>
+  </div>
+  <a class="feature-x tilt reveal" href="projects/ai-divide/index.html">
+    <div class="fx-media"><img src="projects/ai-divide/thumbnail.png" alt="Tile map of AI adoption by state, with Pennsylvania outlined"></div>
+    <div class="fx-body">
+      <div class="kicker">Long-form data story · December 2026</div>
+      <h3>The AI Divide</h3>
+      <p>Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. A year of Census survey data, nine charts, and a state-level analysis of broadband, education and new-business formation, ending in concrete options for Pennsylvania.</p>
+      <div class="tags"><span>R / ggplot2</span><span>Census BTOS</span><span>Regression</span><span>Geospatial</span></div>
+      <span class="fx-link">Read the story <i class="bi bi-arrow-right"></i></span>
+    </div>
+  </a>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">What I do</div>
+    <h2>From raw data to a decision</h2>
+  </div>
+  <div class="cards4">
+    <div class="card-x reveal"><i class="bi bi-bar-chart-line"></i><h4>Data analysis</h4><p>Cleaning, modeling and testing messy public data in R: surveys, Census tables, regression and program evaluation.</p></div>
+    <div class="card-x reveal"><i class="bi bi-geo-alt"></i><h4>Mapping and GIS</h4><p>Spatial analysis and maps in ArcGIS and R (sf) that show where a problem is concentrated and who it affects.</p></div>
+    <div class="card-x reveal"><i class="bi bi-easel"></i><h4>Visual storytelling</h4><p>Interactive charts and dashboards in Tableau, Datawrapper and Flourish, plus publication-quality ggplot2 graphics.</p></div>
+    <div class="card-x reveal"><i class="bi bi-bank"></i><h4>Policy analysis</h4><p>Options analysis, cost-benefit thinking and briefs written for decision-makers, not just for analysts.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">Toolkit</div>
+    <h2>The tools behind the stories</h2>
+  </div>
+  <div class="toolkit">
+    <div class="tool reveal"><span class="t-name">R</span><span class="t-use">tidyverse, ggplot2, sf, tidycensus</span></div>
+    <div class="tool reveal"><span class="t-name">ArcGIS</span><span class="t-use">Maps and spatial analysis</span></div>
+    <div class="tool reveal"><span class="t-name">Tableau</span><span class="t-use">Interactive dashboards</span></div>
+    <div class="tool reveal"><span class="t-name">Datawrapper</span><span class="t-use">Newsroom-style charts and maps</span></div>
+    <div class="tool reveal"><span class="t-name">Flourish</span><span class="t-use">Animated and scrolling stories</span></div>
+    <div class="tool reveal"><span class="t-name">Quarto</span><span class="t-use">Reproducible reports and this site</span></div>
+  </div>
+</section>
+
+<section class="cta-x reveal">
+  <h2>Have data that needs a clear story?</h2>
+  <p>I'm open to policy research, data analysis and data visualization roles.</p>
+  <div class="hero-cta">
+    <a class="btn-x primary" href="mailto:mxa6387@psu.edu"><i class="bi bi-envelope"></i> Email me</a>
+    <a class="btn-x ghost" href="https://github.com/Mostofa-Alam"><i class="bi bi-github"></i> GitHub</a>
+  </div>
+</section>
 ```
-
-## What I do
-
-::: {.skills}
-<div><strong>Policy analysis</strong>Cost-benefit and options analysis, program evaluation design, and briefs written for decision-makers.</div>
-<div><strong>Data and methods</strong>R (tidyverse, ggplot2, sf, tidycensus), survey data, regression, and reproducible Quarto workflows.</div>
-<div><strong>Communication</strong>Data stories, dashboards and presentations that make findings usable for non-technical audiences.</div>
-:::
-
-[See all projects →](projects.qmd)

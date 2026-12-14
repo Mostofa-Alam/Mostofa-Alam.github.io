@@ -10,8 +10,8 @@ project:
     - projects/ai-divide/methods.qmd
 
 website:
-  title: "Nihal Alam"
-  description: "Policy analysis and data visualization by Mostofa Monzurul (Nihal) Alam."
+  title: "Mostofa Monzurul Alam"
+  description: "Policy analysis, data analysis and visual storytelling by Mostofa Monzurul Alam."
   site-url: https://mostofa-alam.github.io
   repo-url: https://github.com/Mostofa-Alam/Mostofa-Alam.github.io
   favicon: assets/favicon.svg
@@ -31,7 +31,7 @@ website:
         aria-label: GitHub
   page-footer:
     left: "© 2026 Mostofa Monzurul Alam"
-    right: "Built with [Quarto](https://quarto.org) and R"
+    right: "Built with R, Quarto and a lot of data"
 
 format:
   html:
@@ -43,6 +43,7 @@ format:
     fig-align: center
     fig-responsive: true
     lightbox: true
+    include-after-body: assets/motion.html
 
 execute:
   freeze: auto

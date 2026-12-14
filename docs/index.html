@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Nihal Alam · Policy analysis and data visualization – Nihal Alam</title>
+<title>Policy analysis, data analysis and visual storytelling – Mostofa Monzurul Alam</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2649c5f991ac1a756abe92cd97e13839.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ae4e57ebe5df822ce5c39296918c3dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,16 +77,16 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
-<meta property="og:title" content="Nihal Alam · Policy analysis and data visualization">
-<meta property="og:description" content="Policy analysis and data visualization by Mostofa Monzurul (Nihal) Alam.">
+<meta property="og:title" content="Policy analysis, data analysis and visual storytelling">
+<meta property="og:description" content="Policy analysis, data analysis and visual storytelling by Mostofa Monzurul Alam.">
 <meta property="og:image" content="https://mostofa-alam.github.io/projects/ai-divide/thumbnail.png">
-<meta property="og:site_name" content="Nihal Alam">
-<meta property="og:image:alt" content="Preview of the AI Divide story: a tile map of AI adoption by state">
+<meta property="og:site_name" content="Mostofa Monzurul Alam">
+<meta property="og:image:alt" content="Tile map of AI adoption by state, with Pennsylvania outlined">
 <meta property="og:image:height" content="660">
 <meta property="og:image:width" content="990">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed home quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -94,7 +94,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Nihal Alam</span>
+    <span class="navbar-title">Mostofa Monzurul Alam</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -136,48 +136,309 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="hero">
-<div class="kicker">
-<p>Policy analysis · Data visualization · Evaluation</p>
-</div>
-<section id="turning-public-data-into-decisions-people-can-act-on." class="level1">
-<h1>Turning public data into<br>decisions people can act on.</h1>
-<p class="lead">
-I’m Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn State. I use R, survey data and clear visual storytelling to help decision-makers see what is happening and what they can do about it.
-</p>
-</section>
-</div>
-<section id="featured-project" class="level2">
-<h2 class="anchored" data-anchor-id="featured-project">Featured project</h2>
-<a class="feature-card" href="projects/ai-divide/index.html">
-  <div>
-    <div class="kicker">Data story · December 2026</div>
-    <h3 class="anchored">The AI Divide</h3>
-    <p>Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. Built from a year of Census survey data, with a state-level analysis of broadband, education and new-business formation.</p>
-    <div class="tags"><span>R / ggplot2</span><span>Census BTOS</span><span>Regression</span><span>Geospatial</span></div>
+<section class="hero-x">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-x-inner">
+    <div class="hero-copy">
+      <div class="eyebrow anim" style="--d:0.05s"><span class="pulse-dot"></span> MPP candidate · Penn State</div>
+      <h1 class="anim" style="--d:0.15s">Mostofa Monzurul Alam</h1>
+      <p class="hero-sub anim" style="--d:0.3s">I turn public data into <span class="grad-text">clear stories</span> that decision-makers can act on.</p>
+      <p class="rotator anim" style="--d:0.45s">Analysis and storytelling with
+        <span class="rot-words" aria-label="R, ArcGIS, Tableau, Datawrapper, Flourish">
+          <span>R</span><span>ArcGIS</span><span>Tableau</span><span>Datawrapper</span><span>Flourish</span>
+        </span>
+      </p>
+      <div class="hero-cta anim" style="--d:0.6s">
+        <a class="btn-x primary" href="projects/ai-divide/index.html">Read the featured story <i class="bi bi-arrow-right"></i></a>
+        <a class="btn-x ghost" href="about.html">About me</a>
+      </div>
+    </div>
+
+    <a class="hero-chart anim" style="--d:0.4s" href="projects/ai-divide/index.html" aria-label="Open The AI Divide data story">
+      <div class="hc-top">
+        <span class="hc-label">Share of U.S. businesses using AI</span>
+        <span class="hc-live"><span class="pulse-dot"></span> Census data</span>
+      </div>
+      <div class="hc-num"><span class="count" data-to="24.2" data-decimals="1" data-from="17.3">17.3</span>%</div>
+      <div class="hc-delta"><i class="bi bi-arrow-up-right"></i> +6.9 points in under a year</div>
+      <svg class="hc-svg" viewbox="0 0 400 160" preserveaspectratio="none" data-series="17.3,17.2,17.8,17.7,18.2,18.9,17.5,18.2,18.9,19.1,19.8,19.8,19.5,20.6,20.6,20.6,21.7,21.5,21.8,22.4,23.2,23.8,23.8,24.6,24.2"></svg>
+      <div class="hc-axis"><span>Nov 2025</span><span>Oct 2026</span></div>
+      <div class="hc-foot">From my data story <strong>The AI Divide</strong> <i class="bi bi-arrow-right"></i></div>
+    </a>
   </div>
-  <img src="projects/ai-divide/thumbnail.png" alt="Preview of the AI Divide story: a tile map of AI adoption by state">
-</a>
+  <a class="scroll-cue" href="#toolkit" aria-label="Scroll down"><span></span></a>
 </section>
-<section id="what-i-do" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-do">What I do</h2>
-<div class="skills">
-<div>
-<strong>Policy analysis</strong>Cost-benefit and options analysis, program evaluation design, and briefs written for decision-makers.
-</div>
-<div>
-<strong>Data and methods</strong>R (tidyverse, ggplot2, sf, tidycensus), survey data, regression, and reproducible Quarto workflows.
-</div>
-<div>
-<strong>Communication</strong>Data stories, dashboards and presentations that make findings usable for non-technical audiences.
-</div>
-</div>
-<p><a href="./projects.html">See all projects →</a></p>
+
+<section class="marquee" id="toolkit" aria-label="Tools I use">
+  <div class="marquee-track">
+    <span>R</span><span>ggplot2</span><span>ArcGIS</span><span>Tableau</span><span>Datawrapper</span><span>Flourish</span><span>Quarto</span><span>Data analysis</span><span>Regression</span><span>Survey research</span><span>Excel</span><span>Storytelling</span>
+    <span aria-hidden="true">R</span><span aria-hidden="true">ggplot2</span><span aria-hidden="true">ArcGIS</span><span aria-hidden="true">Tableau</span><span aria-hidden="true">Datawrapper</span><span aria-hidden="true">Flourish</span><span aria-hidden="true">Quarto</span><span aria-hidden="true">Data analysis</span><span aria-hidden="true">Regression</span><span aria-hidden="true">Survey research</span><span aria-hidden="true">Excel</span><span aria-hidden="true">Storytelling</span>
+  </div>
+</section>
+
+<section class="band">
+  <div class="counters">
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="1800">0</span>+</div><div class="c-lab">people reached through public diplomacy programs at the U.S. Embassy's EMK Center</div></div>
+    <div class="counter reveal"><div class="c-num">$<span class="count" data-to="500">0</span>K+</div><div class="c-lab">donor-funded project portfolio tracked and evaluated</div></div>
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="25">0</span></div><div class="c-lab">rounds of Census survey data analyzed in The AI Divide</div></div>
+    <div class="counter reveal"><div class="c-num"><span class="count" data-to="51">0</span></div><div class="c-lab">states and DC compared on AI adoption</div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">Featured project</div>
+    <h2 class="anchored">Data stories with a policy point</h2>
+  </div>
+  <a class="feature-x tilt reveal" href="projects/ai-divide/index.html">
+    <div class="fx-media"><img src="projects/ai-divide/thumbnail.png" alt="Tile map of AI adoption by state, with Pennsylvania outlined"></div>
+    <div class="fx-body">
+      <div class="kicker">Long-form data story · December 2026</div>
+      <h3 class="anchored">The AI Divide</h3>
+      <p>Which American businesses are adopting AI, which are not, and why Pennsylvania is behind. A year of Census survey data, nine charts, and a state-level analysis of broadband, education and new-business formation, ending in concrete options for Pennsylvania.</p>
+      <div class="tags"><span>R / ggplot2</span><span>Census BTOS</span><span>Regression</span><span>Geospatial</span></div>
+      <span class="fx-link">Read the story <i class="bi bi-arrow-right"></i></span>
+    </div>
+  </a>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">What I do</div>
+    <h2 class="anchored">From raw data to a decision</h2>
+  </div>
+  <div class="cards4">
+    <div class="card-x reveal"><i class="bi bi-bar-chart-line"></i><h4 class="anchored">Data analysis</h4><p>Cleaning, modeling and testing messy public data in R: surveys, Census tables, regression and program evaluation.</p></div>
+    <div class="card-x reveal"><i class="bi bi-geo-alt"></i><h4 class="anchored">Mapping and GIS</h4><p>Spatial analysis and maps in ArcGIS and R (sf) that show where a problem is concentrated and who it affects.</p></div>
+    <div class="card-x reveal"><i class="bi bi-easel"></i><h4 class="anchored">Visual storytelling</h4><p>Interactive charts and dashboards in Tableau, Datawrapper and Flourish, plus publication-quality ggplot2 graphics.</p></div>
+    <div class="card-x reveal"><i class="bi bi-bank"></i><h4 class="anchored">Policy analysis</h4><p>Options analysis, cost-benefit thinking and briefs written for decision-makers, not just for analysts.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section-head reveal">
+    <div class="eyebrow-dark">Toolkit</div>
+    <h2 class="anchored">The tools behind the stories</h2>
+  </div>
+  <div class="toolkit">
+    <div class="tool reveal"><span class="t-name">R</span><span class="t-use">tidyverse, ggplot2, sf, tidycensus</span></div>
+    <div class="tool reveal"><span class="t-name">ArcGIS</span><span class="t-use">Maps and spatial analysis</span></div>
+    <div class="tool reveal"><span class="t-name">Tableau</span><span class="t-use">Interactive dashboards</span></div>
+    <div class="tool reveal"><span class="t-name">Datawrapper</span><span class="t-use">Newsroom-style charts and maps</span></div>
+    <div class="tool reveal"><span class="t-name">Flourish</span><span class="t-use">Animated and scrolling stories</span></div>
+    <div class="tool reveal"><span class="t-name">Quarto</span><span class="t-use">Reproducible reports and this site</span></div>
+  </div>
+</section>
+
+<section class="cta-x reveal">
+  <h2 class="anchored">Have data that needs a clear story?</h2>
+  <p>I'm open to policy research, data analysis and data visualization roles.</p>
+  <div class="hero-cta">
+    <a class="btn-x primary" href="mailto:mxa6387@psu.edu"><i class="bi bi-envelope"></i> Email me</a>
+    <a class="btn-x ghost" href="https://github.com/Mostofa-Alam"><i class="bi bi-github"></i> GitHub</a>
+  </div>
+</section>
 
 
-</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<div class="scroll-progress" aria-hidden="true"></div>
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  root.classList.add("js-motion");
+  if (reduce) root.classList.add("reduce-motion");
+
+  /* ---------- Scroll progress + navbar state ---------- */
+  var bar = document.querySelector(".scroll-progress");
+  var nav = document.querySelector("#quarto-header");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    if (bar) bar.style.transform = "scaleX(" + p + ")";
+    if (nav) nav.classList.toggle("scrolled", h.scrollTop > 40);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Auto-tag content for scroll reveals (story + other pages) ---------- */
+  var autoSel = [
+    "main.content > section > h2", "main.content > h2",
+    ".cell-output-display", ".quarto-figure",
+    ".stat-strip .stat", ".takeaway", ".options .option",
+    ".quarto-listing .g-col-1, .quarto-listing [class*='g-col']",
+    "main.content table", ".callout"
+  ].join(",");
+  document.querySelectorAll(autoSel).forEach(function (el) {
+    if (!el.closest(".hero-x") && !el.classList.contains("reveal")) el.classList.add("reveal");
+  });
+
+  /* Stagger siblings that reveal together */
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("reveal"); });
+    var i = sibs.indexOf(el);
+    if (sibs.length > 1) el.style.setProperty("--rd", (i * 0.09) + "s");
+  });
+
+  /* ---------- Number counters ---------- */
+  function animateCount(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = "1";
+    var to = parseFloat(el.dataset.to);
+    var from = parseFloat(el.dataset.from || "0");
+    var dec = parseInt(el.dataset.decimals || "0", 10);
+    var dur = 1600;
+    var fmt = function (v) {
+      var s = v.toFixed(dec);
+      return dec === 0 ? Number(s).toLocaleString("en-US") : s;
+    };
+    if (reduce) { el.textContent = fmt(to); return; }
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* Story stat strip: wrap the first number in each .num so it counts up */
+  document.querySelectorAll(".stat-strip .num").forEach(function (n) {
+    var m = n.textContent.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+    if (!m) return;
+    var dec = (m[2].split(".")[1] || "").length;
+    n.innerHTML = m[1] + '<span class="count" data-to="' + m[2] + '" data-decimals="' + dec + '">0</span>' + m[3];
+  });
+
+  /* ---------- Reveal observer ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll(".count").forEach(animateCount);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  /* ---------- Hero line chart ---------- */
+  var svg = document.querySelector(".hc-svg");
+  if (svg) {
+    var vals = svg.dataset.series.split(",").map(Number);
+    var W = 400, H = 160, pad = 10;
+    var lo = Math.min.apply(null, vals) - 0.6, hi = Math.max.apply(null, vals) + 0.6;
+    var pts = vals.map(function (v, i) {
+      return [pad + i * (W - 2 * pad) / (vals.length - 1), H - pad - (v - lo) / (hi - lo) * (H - 2 * pad)];
+    });
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var last = pts[pts.length - 1];
+    var NS = "http://www.w3.org/2000/svg";
+    svg.innerHTML =
+      '<defs><linearGradient id="hcFill" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="hcStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>' +
+      [0.25, 0.5, 0.75].map(function (g) { return '<line class="hc-grid" x1="0" x2="' + W + '" y1="' + (H * g) + '" y2="' + (H * g) + '"/>'; }).join("") +
+      '<path class="hc-area" d="' + d + " L" + last[0] + " " + H + " L" + pts[0][0] + " " + H + ' Z" fill="url(#hcFill)"/>' +
+      '<path class="hc-line" d="' + d + '" stroke="url(#hcStroke)"/>' +
+      '<circle class="hc-ring" cx="' + last[0] + '" cy="' + last[1] + '" r="5"/>' +
+      '<circle class="hc-dot" cx="' + last[0] + '" cy="' + last[1] + '" r="4.5"/>';
+    var line = svg.querySelector(".hc-line");
+    var len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = reduce ? 0 : len;
+    setTimeout(function () {
+      svg.classList.add("drawn");
+      var c = document.querySelector(".hero-chart .count");
+      if (c) animateCount(c);
+    }, reduce ? 0 : 700);
+  }
+
+  /* ---------- Rotating tool names ---------- */
+  var rot = document.querySelector(".rot-words");
+  if (rot) {
+    var words = rot.querySelectorAll("span"), wi = 0;
+    words[0].classList.add("on");
+    if (!reduce) setInterval(function () {
+      words[wi].classList.remove("on"); words[wi].classList.add("off");
+      var prev = words[wi];
+      setTimeout(function () { prev.classList.remove("off"); }, 600);
+      wi = (wi + 1) % words.length;
+      words[wi].classList.add("on");
+    }, 2200);
+  }
+
+  /* ---------- 3D tilt cards ---------- */
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".tilt, .hero-chart").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(1000px) rotateY(" + (x * 6) + "deg) rotateX(" + (-y * 6) + "deg) translateY(-4px)";
+        card.style.setProperty("--mx", (x + 0.5) * 100 + "%");
+        card.style.setProperty("--my", (y + 0.5) * 100 + "%");
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Hero canvas: drifting data network ---------- */
+  var cv = document.getElementById("hero-canvas");
+  if (cv && !reduce) {
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w, h, nodes = [], mouse = { x: -999, y: -999 }, running = true;
+    function size() {
+      var r = cv.getBoundingClientRect();
+      w = r.width; h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, w * h / 14000));
+      nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.8, amber: Math.random() < 0.14
+      });
+    }
+    size();
+    window.addEventListener("resize", size);
+    cv.parentElement.addEventListener("mousemove", function (e) {
+      var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    cv.parentElement.addEventListener("mouseleave", function () { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(function (en) { running = en[0].isIntersecting; if (running) requestAnimationFrame(tick); }).observe(cv);
+    function tick() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        var mdx = mouse.x - a.x, mdy = mouse.y - a.y, md = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (md < 160) { a.vx += mdx / md * 0.012; a.vy += mdy / md * 0.012; }
+        a.vx *= 0.995; a.vy *= 0.995;
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, dd = dx * dx + dy * dy;
+          if (dd < 15000) {
+            ctx.strokeStyle = "rgba(147,197,253," + (0.16 * (1 - dd / 15000)) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = a.amber ? "rgba(245,158,11,0.9)" : "rgba(191,219,254,0.75)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -593,7 +854,7 @@ I’m Mostofa Monzurul (Nihal) Alam, a Master of Public Policy candidate at Penn
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a> and R</p>
+<p>Built with R, Quarto and a lot of data</p>
 </div>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 ---
 title: "The AI Divide: Methods and code"
 subtitle: "How the data were cleaned, combined and analyzed, with the full R code"
-author: "Mostofa Monzurul (Nihal) Alam"
+author: "Mostofa Monzurul Alam"
 date: 2026-12-14
 date-format: "MMMM D, YYYY"
 toc: true
