@@ -401,3 +401,17 @@ body.home #quarto-header:not(.scrolled) .aa-DetachedSearchButtonIcon svg,
 body.home #quarto-header:not(.scrolled) .aa-SubmitIcon { filter: invert(1) brightness(1.6); }
 body.home #quarto-header:not(.scrolled) .aa-DetachedSearchButtonIcon,
 body.home #quarto-header:not(.scrolled) .navbar-toggler { color: #E2E8F0 !important; }
+
+/* Interactive charts */
+.interactive-hint {
+  display: flex; gap: .6rem; align-items: center; font-size: .9rem; color: var(--navy);
+  background: linear-gradient(90deg, rgba(59,130,246,0.08), rgba(245,158,11,0.08));
+  border: 1px solid rgba(59,130,246,0.18); border-radius: 12px; padding: .6rem 1rem; margin: 1.2rem 0 .4rem;
+}
+.interactive-hint p { margin: 0; }
+.interactive-hint i { font-size: 1.1rem; color: var(--amber); animation: tapHint 2.4s ease-in-out infinite; }
+@keyframes tapHint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.girafe_container_std svg text { font-family: "Avenir Next", Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+.girafe_container_std { margin: .5rem 0 1.4rem; }
+.girafe_container_std .ggiraph-toolbar { opacity: .5; transition: opacity .2s; }
+.girafe_container_std:hover .ggiraph-toolbar { opacity: 1; }
